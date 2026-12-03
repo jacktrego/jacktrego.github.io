@@ -36,9 +36,27 @@ if (hoverImages.length) {
 // Fade header on scroll
 const header = document.getElementById('site-header');
 if (header && header.classList.contains('fades')) {
-  window.addEventListener('scroll', () => {
-    header.classList.toggle('hidden', window.scrollY > 60);
-  });
+  // On project pages, fade in step with scrolling so the header is fully
+  // gone before the first image/video reaches its bottom edge.
+  const firstAsset = document.querySelector('.project-content > :first-child');
+  if (firstAsset) {
+    const FADE_DISTANCE = 30; // px of scroll over which the header fades
+    const GAP = 8;            // header is fully hidden this far above the asset
+    const update = () => {
+      const space = firstAsset.getBoundingClientRect().top - header.getBoundingClientRect().bottom - GAP;
+      const opacity = Math.min(Math.max(space / FADE_DISTANCE, 0), 1);
+      header.style.opacity = opacity;
+      header.style.pointerEvents = opacity === 0 ? 'none' : '';
+    };
+    header.style.transition = 'none';
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  } else {
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('hidden', window.scrollY > 60);
+    });
+  }
 }
 
 // Videos marked data-lazy only load and play when near the screen
