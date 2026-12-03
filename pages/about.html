@@ -4,7 +4,6 @@
   <title>Jack Trego — About</title>
   <link rel="shortcut icon" type="image/x-icon" href="../images/icon 3.ico"/>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../main.css">
 </head>
@@ -14,10 +13,10 @@
 
   <div class="project-site">
 
-    <header class="project-header" id="project-header">
+    <header class="site-header fades" id="site-header">
       <a href="../index.html">
-        <p class="project-header-name">Jack Trego</p>
-        <p class="project-header-role">Creative Producer</p>
+        <p class="site-name">Jack Trego</p>
+        <p class="site-role">Creative Project Manager</p>
       </a>
     </header>
 
@@ -29,7 +28,7 @@
     <div class="about-content">
       <h1>About</h1>
       <div class="about-body">
-        <p>Jack Trego is a Creative Producer based in New York City, working at the intersection of brand, design, and production. He is currently at <a href="https://andwalsh.com" target="_blank">&Walsh</a>, and he also manages <a href="https://typeoffeeling.com" target="_blank">Type of Feeling</a>, a type foundry creating fonts inspired by obscure and untranslatable feelings.</p>
+        <p>Jack Trego is a Creative Project Manager based in New York City, working at the intersection of brand, design, and production. He is currently at <a href="https://andwalsh.com" target="_blank">&Walsh</a>, and he also manages <a href="https://typeoffeeling.com" target="_blank">Type of Feeling</a>, a type foundry creating fonts inspired by obscure and untranslatable feelings.</p>
       </div>
       <div class="about-links">
         <a href="mailto:jackctrego@gmail.com">jackctrego@gmail.com</a>
@@ -41,27 +40,7 @@
 
   </div>
 
-  <script>
-    const cursor = document.getElementById('cursor');
-    document.addEventListener('mousemove', e => {
-      cursor.style.left = e.clientX + 'px';
-      cursor.style.top = e.clientY + 'px';
-    });
-    document.querySelectorAll('a').forEach(a => {
-      a.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
-      a.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
-    });
-
-    // Fade header on scroll
-    const header = document.getElementById('project-header');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 60) {
-        header.classList.add('hidden');
-      } else {
-        header.classList.remove('hidden');
-      }
-    });
-  </script>
+  <script src="../main.js"></script>
 
 </body>
 </html>

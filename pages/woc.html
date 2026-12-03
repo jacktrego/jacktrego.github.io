@@ -4,7 +4,6 @@
   <title>Jack Trego — World Ocean Celebration</title>
   <link rel="shortcut icon" type="image/x-icon" href="../images/icon 3.ico"/>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../main.css">
 </head>
@@ -14,10 +13,10 @@
 
   <div class="project-site">
 
-    <header class="project-header" id="project-header">
+    <header class="site-header fades" id="site-header">
       <a href="../index.html">
-        <p class="project-header-name">Jack Trego</p>
-        <p class="project-header-role">Creative Producer</p>
+        <p class="site-name">Jack Trego</p>
+        <p class="site-role">Creative Project Manager</p>
       </a>
     </header>
 
@@ -29,7 +28,9 @@
     <div class="project-content">
 
       <div class="project-asset">
-        <img src="../images/woc/01_WOC.gif" alt="World Ocean Celebration">
+        <video autoplay muted loop playsinline>
+          <source src="../images/woc/01_WOC.webm" type="video/webm">
+        </video>
       </div>
 
       <div class="project-info">
@@ -43,35 +44,19 @@
         </div>
       </div>
 
-      <div class="project-asset"><img src="../images/woc/02_WOC.png" alt="World Ocean Celebration 02"></div>
-      <div class="project-asset"><img src="../images/woc/03_WOC.png" alt="World Ocean Celebration 03"></div>
-      <div class="project-asset"><img src="../images/woc/04_WOC.gif" alt="World Ocean Celebration 04"></div>
-      <div class="project-asset"><img src="../images/woc/05_WOC.jpg" alt="World Ocean Celebration 05"></div>
+      <div class="project-asset"><img loading="lazy" src="../images/woc/02_WOC.webp" alt="World Ocean Celebration 02"></div>
+      <div class="project-asset"><img loading="lazy" src="../images/woc/03_WOC.webp" alt="World Ocean Celebration 03"></div>
+      <div class="project-asset">
+        <video muted loop playsinline preload="none" data-lazy>
+          <source src="../images/woc/04_WOC.webm" type="video/webm">
+        </video>
+      </div>
+      <div class="project-asset"><img loading="lazy" src="../images/woc/05_WOC.webp" alt="World Ocean Celebration 05"></div>
 
     </div>
   </div>
 
-  <script>
-    const cursor = document.getElementById('cursor');
-    document.addEventListener('mousemove', e => {
-      cursor.style.left = e.clientX + 'px';
-      cursor.style.top = e.clientY + 'px';
-    });
-    document.querySelectorAll('a').forEach(a => {
-      a.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
-      a.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
-    });
-
-    // Fade header on scroll
-    const header = document.getElementById('project-header');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 60) {
-        header.classList.add('hidden');
-      } else {
-        header.classList.remove('hidden');
-      }
-    });
-  </script>
+  <script src="../main.js"></script>
 
 </body>
 </html>

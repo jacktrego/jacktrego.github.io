@@ -4,7 +4,6 @@
   <title>Jack Trego — Isodope Rad Future</title>
   <link rel="shortcut icon" type="image/x-icon" href="../images/icon 3.ico"/>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../main.css">
 </head>
@@ -14,10 +13,10 @@
 
   <div class="project-site">
 
-    <header class="project-header" id="project-header">
+    <header class="site-header fades" id="site-header">
       <a href="../index.html">
-        <p class="project-header-name">Jack Trego</p>
-        <p class="project-header-role">Creative Producer</p>
+        <p class="site-name">Jack Trego</p>
+        <p class="site-role">Creative Project Manager</p>
       </a>
     </header>
 
@@ -30,7 +29,7 @@
 
       <div class="project-asset">
         <video autoplay muted loop playsinline>
-          <source src="../images/isodope/Rad Future_01.mp4" type="video/mp4">
+          <source src="../images/isodope/Rad Future_01.webm" type="video/webm">
         </video>
       </div>
 
@@ -51,35 +50,15 @@
         </div>
       </div>
 
-      <div class="project-asset"><img src="../images/isodope/Rad Future_02.jpg" alt="Isodope Rad Future 02"></div>
-      <div class="project-asset"><img src="../images/isodope/Rad Future_03.jpg" alt="Isodope Rad Future 03"></div>
-      <div class="project-asset"><img src="../images/isodope/Rad Future_04.jpg" alt="Isodope Rad Future 04"></div>
-      <div class="project-asset"><img src="../images/isodope/Rad Future_05.jpg" alt="Isodope Rad Future 05"></div>
+      <div class="project-asset"><img loading="lazy" src="../images/isodope/Rad Future_02.webp" alt="Isodope Rad Future 02"></div>
+      <div class="project-asset"><img loading="lazy" src="../images/isodope/Rad Future_03.webp" alt="Isodope Rad Future 03"></div>
+      <div class="project-asset"><img loading="lazy" src="../images/isodope/Rad Future_04.webp" alt="Isodope Rad Future 04"></div>
+      <div class="project-asset"><img loading="lazy" src="../images/isodope/Rad Future_05.webp" alt="Isodope Rad Future 05"></div>
 
     </div>
   </div>
 
-  <script>
-    const cursor = document.getElementById('cursor');
-    document.addEventListener('mousemove', e => {
-      cursor.style.left = e.clientX + 'px';
-      cursor.style.top = e.clientY + 'px';
-    });
-    document.querySelectorAll('a').forEach(a => {
-      a.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
-      a.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
-    });
-
-    // Fade header on scroll
-    const header = document.getElementById('project-header');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 60) {
-        header.classList.add('hidden');
-      } else {
-        header.classList.remove('hidden');
-      }
-    });
-  </script>
+  <script src="../main.js"></script>
 
 </body>
 </html>

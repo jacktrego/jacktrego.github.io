@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>Jack Trego — Creative Producer</title>
+  <title>Jack Trego — Creative Project Manager</title>
   <link rel="shortcut icon" type="image/x-icon" href="./images/icon 3.ico"/>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="./main.css">
 </head>
@@ -14,36 +13,56 @@
   <div class="cursor" id="cursor"></div>
 
   <!-- Hover images -->
+  <div class="hover-image" id="hover-insomnia">
+    <img loading="lazy" src="./images/insomnia/00.webp" alt="Insomnia">
+  </div>
+  <div class="hover-image" id="hover-bombas">
+    <video muted loop playsinline preload="none">
+      <source src="./images/bombas/00.webm" type="video/webm">
+    </video>
+  </div>
   <div class="hover-image" id="hover-batch">
-    <video autoplay muted loop playsinline>
-      <source src="./images/batch/00.mp4" type="video/mp4">
+    <video muted loop playsinline preload="none">
+      <source src="./images/batch/00.webm" type="video/webm">
     </video>
   </div>
   <div class="hover-image" id="hover-tof">
-    <img src="./images/tof/02_TOF_Website_16x9.jpg" alt="Type of Feeling">
+    <img loading="lazy" src="./images/tof/02_TOF_Website_16x9.webp" alt="Type of Feeling">
   </div>
   <div class="hover-image" id="hover-woc">
-    <img src="./images/woc/01_WOC.gif" alt="World Ocean Celebration">
+    <video muted loop playsinline preload="none">
+      <source src="./images/woc/01_WOC.webm" type="video/webm">
+    </video>
   </div>
   <div class="hover-image" id="hover-isodope">
-    <video autoplay muted loop playsinline>
-      <source src="./images/isodope/Rad Future_01.mp4" type="video/mp4">
+    <video muted loop playsinline preload="none">
+      <source src="./images/isodope/Rad Future_01.webm" type="video/webm">
     </video>
   </div>
 
   <div class="site">
 
     <!-- Top left: identity -->
-    <header class="site-header">
+    <header class="site-header" id="site-header">
       <a href="./index.html">
         <p class="site-name">Jack Trego</p>
-        <p class="site-role">Creative Producer</p>
+        <p class="site-role">Creative Project Manager</p>
       </a>
     </header>
 
     <!-- Center: client list -->
     <main class="site-main">
       <ul class="client-list">
+        <li>
+          <a href="./pages/insomnia.html"
+             data-hover="hover-insomnia"
+             class="project-link">Insomnia</a>
+        </li>
+        <li>
+          <a href="./pages/bombas.html"
+             data-hover="hover-bombas"
+             class="project-link">Bombas</a>
+        </li>
         <li>
           <a href="./pages/batch.html"
              data-hover="hover-batch"
@@ -80,48 +99,7 @@
 
   </div>
 
-  <script>
-    // Custom cursor
-    const cursor = document.getElementById('cursor');
-    document.addEventListener('mousemove', e => {
-      cursor.style.left = e.clientX + 'px';
-      cursor.style.top = e.clientY + 'px';
-    });
-
-    // Hover images follow cursor via transform
-    const hoverImages = document.querySelectorAll('.hover-image');
-    const projectLinks = document.querySelectorAll('.project-link');
-
-    document.addEventListener('mousemove', e => {
-      const x = e.clientX;
-      const y = e.clientY;
-      hoverImages.forEach(img => {
-        img.style.transform = `translate(${x - 170}px, ${y - img.offsetHeight - 16}px)`;
-      });
-    });
-
-    projectLinks.forEach(link => {
-      const targetId = link.dataset.hover;
-      const img = document.getElementById(targetId);
-      if (!img) return;
-
-      link.addEventListener('mouseenter', () => {
-        img.classList.add('visible');
-        cursor.classList.add('hovering');
-      });
-
-      link.addEventListener('mouseleave', () => {
-        img.classList.remove('visible');
-        cursor.classList.remove('hovering');
-      });
-    });
-
-    // Footer links cursor state
-    document.querySelectorAll('a').forEach(a => {
-      a.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
-      a.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
-    });
-  </script>
+  <script src="./main.js"></script>
 
 </body>
 </html>

@@ -2,3 +2,15 @@
 Icon
 .DS_Store
 **/.DS_Store
+
+# Original exports: kept on Drive, not published (site uses .webm/.webp)
+images/**/*.mp4
+images/**/*.mov
+images/**/*.jpg
+images/**/*.jpeg
+images/**/*.png
+images/**/*.gif
+
+# Unused images
+images/aboutPic.webm
+images/profilePic.webp
